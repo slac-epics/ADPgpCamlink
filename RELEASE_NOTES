@@ -2,6 +2,9 @@
 # SLAC RELEASE_NOTES
 #
 
+R3.2.0-6.0.0  2026-12-07 Michael Skoufis
+    Perform checks to see if DMA/FEBs are operational and set the appropriate env vars
+
 R3.2.0-5.0.0  2026-10-14 Michael Skoufis
     Remove TREF alias, define TREF as a separate EPICS PV (EGU is nanoseconds)
     Use TriggerEventBuffer.TriggerDelay register instead of EvrV2TriggerReg.Delay
