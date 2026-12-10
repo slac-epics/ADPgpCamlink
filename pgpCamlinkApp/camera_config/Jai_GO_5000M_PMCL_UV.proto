@@ -32,6 +32,21 @@ SetInt
     out "\$1=%d";
     in "COMPLETE";
     @mismatch {in "%*s";}
+    # A late COMPLETE would otherwise be read as the reply to the next
+    # command, leaving every following reply off by one. Wait once more
+    # for it so it is consumed within this transaction.
+    @replytimeout {in "COMPLETE";}
+}
+
+# Same as SetInt, for registers the camera is slow to apply.
+# e.g. CLCF (pixel clock): changes to/from CLCF=3 take ~3.4 s to reply.
+SetIntSlow
+{
+    ReplyTimeout = 5000;
+    out "\$1=%d";
+    in "COMPLETE";
+    @mismatch {in "%*s";}
+    @replytimeout {in "COMPLETE";}
 }
 
 GetString
