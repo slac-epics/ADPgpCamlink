@@ -302,9 +302,12 @@ asynStatus asynPgpClSerial::readOctet(
 
             if ( m_fConnected )
             {
-                double timeout = 0.2;
-                if ( pasynUser->timeout > 0 )
-                    timeout = pasynUser->timeout;
+                // asyn: timeout == 0 means poll (return what's buffered, don't wait).
+                // StreamDevice uses this to flush old input before every write.
+                // Keep the old 0.2 s fallback only for a negative ("wait forever") timeout.
+                double timeout = pasynUser->timeout;
+                if ( timeout < 0 )
+                    timeout = 0.2;
                 nRead = m_SerDev.readBytes( pReadBuffer, timeout, nToRead );
             }
             else
@@ -386,10 +389,10 @@ asynStatus asynPgpClSerial::readOctet(
         if ( isAscii( pBuffer, nRead ) )
         {
             if ( DEBUG_PGPCL_SER >= 3 )
-                printf( "%s: %s Read %d: %s\n", functionName, this->portName, nRead, pBuffer );
+                printf( "%s: %s Read %d: %.*s\n", functionName, this->portName, nRead, nRead, pBuffer );
             asynPrint( pasynUser, ASYN_TRACE_FLOW,
-                "%s: %s  read  %d, status %d, Buffer: %s\n",
-                functionName, this->portName, nRead, status, pBuffer );
+                "%s: %s  read  %d, status %d, Buffer: %.*s\n",
+                functionName, this->portName, nRead, status, nRead, pBuffer );
         }
         else
         {
@@ -411,8 +414,8 @@ asynStatus asynPgpClSerial::readOctet(
 
     if ( DEBUG_PGPCL_SER >= 4 )
     {
-        printf( "%s: returning status %d, pBuffer '%s', pnRead %zu, eomReason %d\n",
-            functionName, status, pBuffer, pnRead ? *pnRead : 0,
+        printf( "%s: returning status %d, pBuffer '%.*s', pnRead %zu, eomReason %d\n",
+            functionName, status, nRead > 0 ? nRead : 0, pBuffer, pnRead ? *pnRead : 0,
             eomReason ? *eomReason : -1 );
     }
 
