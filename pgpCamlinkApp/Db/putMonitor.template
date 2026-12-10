@@ -1,4 +1,8 @@
 # putMonitor.template: Use 'substitute "MON_PV=XXX:YYY:PV2MONITOR"' before including this file
+# Optional MON_SKIP_STAT: alarm STAT value that suppresses the SEVR>=MAJOR retry,
+#	e.g. 12 (CALC) for cameras whose NAK replies are caught by a StreamDevice
+#	@mismatch handler, so an explicitly rejected value is not re-sent forever.
+#	Default -1 matches no STAT, i.e. always retry.
 record( calcout, "$(MON_PV):MON_PUT" )
 {
 	field( INPA, "$(SER_OK_PV).SEVR NPP NMS" )
@@ -8,7 +12,8 @@ record( calcout, "$(MON_PV):MON_PUT" )
 	field( INPE, "$(MON_VALUE=0)" )
 	field( INPF, "$(MON_PV).VAL NPP NMS" )
 	field( INPG, "$(MON_PV)_RBV.VAL NPP NMS" )
-	field( CALC, "(A<2)&&(B>=2||(D&&C=18)||(E!=0&&F!=G))" )
+	field( INPH, "$(MON_SKIP_STAT=-1)" )
+	field( CALC, "(A<2)&&((B>=2&&C!=H)||(D&&C=18)||(E!=0&&F!=G))" )
 	field( OOPT, "When Non-zero" )
 	field( OUT,	 "$(MON_PV).PROC PP NMS" )
 	field( SCAN, "$(MON_SCAN=10 second)" )

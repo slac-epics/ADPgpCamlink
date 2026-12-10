@@ -1047,6 +1047,8 @@ include "rbvMonitor.template"
 # Put monitors
 substitute "MON_SCAN=1 second"
 substitute "MON_DISABLED=1"
+# Don't re-send a value the camera NAK'd (STAT=CALC from the @mismatch handler)
+substitute "MON_SKIP_STAT=12"
 #substitute "MON_VALUE=1"
 substitute "MON_PV=$(P)$(R)ImperxCamlinkMode"
 include "putMonitor.template"
