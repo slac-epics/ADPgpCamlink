@@ -2,6 +2,12 @@
 # SLAC RELEASE_NOTES
 #
 
+R3.2.0-7.0.0  2026-12-10 Michael Skoufis
+    Skip put-monitor retry for values rejected by the camera
+    Don't wait 200 ms when asyn reads with a zero timeout
+    JAI GO: handle slow pixel clock changes during mode switches
+    JAI GO: reset FEB PLL at the end of each CL mode sequence
+
 R3.2.0-6.0.0  2026-12-07 Michael Skoufis
     Perform checks to see if DMA/FEBs are operational and set the appropriate env vars
 
