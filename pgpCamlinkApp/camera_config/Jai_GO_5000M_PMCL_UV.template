@@ -484,6 +484,9 @@ record( seq, "$(P)$(R)SeqCLConfigBase2" )
 	field( DLY6, "0.5" ) field( DOL6, "1" ) field( LNK6, "$(P)$(R)CamlinkLinkMode PP NMS" )
 	field( DLY7, "0.5" ) field( DOL7, "2" ) field( LNK7, "$(P)$(R)CamlinkHTap PP NMS" )
 	field( DLY8, "0.5" ) field( DOL8, "0" ) field( LNK8, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):ClinkDecaMode PP NMS" )
+	#	Reset the FEB PLL so it relocks to the new camera pixel clock
+	field( DLY9, "1"   ) field( DOL9, "1" ) field( LNK9, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
+	field( DLYA, "1"   ) field( DOLA, "0" ) field( LNKA, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
 }
 
 record( seq, "$(P)$(R)SeqCLConfigBase3" )
@@ -500,6 +503,9 @@ record( seq, "$(P)$(R)SeqCLConfigBase3" )
 	field( DLY6, "0.5" ) field( DOL6, "1" ) field( LNK6, "$(P)$(R)CamlinkLinkMode PP NMS" )
 	field( DLY7, "0.5" ) field( DOL7, "3" ) field( LNK7, "$(P)$(R)CamlinkHTap PP NMS" )
 	field( DLY8, "0.5" ) field( DOL8, "0" ) field( LNK8, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):ClinkDecaMode PP NMS" )
+	#	Reset the FEB PLL so it relocks to the new camera pixel clock
+	field( DLY9, "1"   ) field( DOL9, "1" ) field( LNK9, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
+	field( DLYA, "1"   ) field( DOLA, "0" ) field( LNKA, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
 }
 
 record( seq, "$(P)$(R)SeqCLConfigMedium" )
@@ -516,6 +522,9 @@ record( seq, "$(P)$(R)SeqCLConfigMedium" )
 	field( DLY6, "0.5" ) field( DOL6, "2" ) field( LNK6, "$(P)$(R)CamlinkLinkMode PP NMS" )
 	field( DLY7, "0.5" ) field( DOL7, "4" ) field( LNK7, "$(P)$(R)CamlinkHTap PP NMS" )
 	field( DLY8, "0.5" ) field( DOL8, "0" ) field( LNK8, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):ClinkDecaMode PP NMS" )
+	#	Reset the FEB PLL so it relocks to the new camera pixel clock
+	field( DLY9, "1"   ) field( DOL9, "1" ) field( LNK9, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
+	field( DLYA, "1"   ) field( DOLA, "0" ) field( LNKA, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
 }
 
 record( seq, "$(P)$(R)SeqCLConfigFull" )
@@ -532,6 +541,9 @@ record( seq, "$(P)$(R)SeqCLConfigFull" )
 	field( DLY6, "0.5" ) field( DOL6, "3" ) field( LNK6, "$(P)$(R)CamlinkLinkMode PP NMS" )
 	field( DLY7, "0.5" ) field( DOL7, "8" ) field( LNK7, "$(P)$(R)CamlinkHTap PP NMS" )
 	field( DLY8, "0.5" ) field( DOL8, "0" ) field( LNK8, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):ClinkDecaMode PP NMS" )
+	#	Reset the FEB PLL so it relocks to the new camera pixel clock
+	field( DLY9, "1"   ) field( DOL9, "1" ) field( LNK9, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
+	field( DLYA, "1"   ) field( DOLA, "0" ) field( LNKA, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
 }
 
 record( seq, "$(P)$(R)SeqCLConfigDeca" )
@@ -548,6 +560,9 @@ record( seq, "$(P)$(R)SeqCLConfigDeca" )
 	field( DLY6, "0.5" ) field( DOL6, "4" ) field( LNK6, "$(P)$(R)CamlinkLinkMode PP NMS" )
 	field( DLY7, "0.5" ) field( DOL7, "8" ) field( LNK7, "$(P)$(R)CamlinkHTap PP NMS" )
 	field( DLY8, "0.5" ) field( DOL8, "1" ) field( LNK8, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):ClinkDecaMode PP NMS" )
+	#	Reset the FEB PLL so it relocks to the new camera pixel clock
+	field( DLY9, "1"   ) field( DOL9, "1" ) field( LNK9, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
+	field( DLYA, "1"   ) field( DOLA, "0" ) field( LNKA, "$(PGP):Ch$(PGP_LANE):Feb$(PGP_LANE):RstPll PP NMS" )
 }
 
 # Acquisition Frame Rate
