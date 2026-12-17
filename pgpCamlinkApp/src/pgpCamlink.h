@@ -482,6 +482,7 @@ private:	//	Private member variables
 	unsigned int	m_HwVRoi;			// Zero if no HW ROI, Non-zero if camera supports Vert  ROI
 
 	int				m_ArrayCounter;		// Frame count
+	unsigned int	m_nSizeMismatch;	// Frames dropped by LoadNDArray: DMA size != image size
 	int				m_acquireCount;		// How many images to acquire
 	unsigned int	m_fiducial;			// Fiducial ID from last timestamped image
 

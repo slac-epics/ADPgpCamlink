@@ -533,7 +533,10 @@ record( longin, "$(P)$(R)ImperxTrigFilterTime_RBV" )
 record( mbbo, "$(P)$(R)ImperxTrigOverlapMode" )
 {
 	field( DESC, "0=IgnoreExtraTrig, 1=Retrigger" )
-	field( DOL,  "1" )
+	# Default to Ignore: Restart aborts the frame being read out whenever a
+	# trigger arrives faster than the camera frame time, and the FEB then
+	# stitches fragments of several aborted frames into one image.
+	field( DOL,  "0" )
 	field( PINI, "YES" )
 	field( DTYP, "stream" )
 	field( OUT,  "@ImperxC1921.proto SetTrigOverlapMode($(P)$(R)) $(PORT).SER" )

@@ -209,6 +209,7 @@ pgpCamlink::pgpCamlink(
 		m_HwVRoi(			sizeY				),
 		
 		m_ArrayCounter(		0					),
+		m_nSizeMismatch(	0					),
 		m_acquireCount(		0					),
 		m_fiducial(			0					),
 
@@ -1458,7 +1459,8 @@ int pgpCamlink::ProcessImage(
 		status = LoadNDArray( pNDArray, pImageCbInfo );
 		if ( status != 0 )
 		{
-			printf(	"%s: LoadNDArray error for pulseID %d\n", functionName, pulseID );
+			if ( DEBUG_PGP_CAMLINK >= 2 )
+				printf(	"%s: LoadNDArray error for pulseID %d\n", functionName, pulseID );
 			pNDArray->release( );
 			pNDArray = NULL;
 		}
@@ -1601,16 +1603,28 @@ int pgpCamlink::LoadNDArray(
 	assert( pNDArray->pData	!= NULL );
 	assert( pImageCbInfo->m_ImageDataPtr );
 
-#if 0
-	if ( DEBUG_PGP_CAMLINK < 4 )
-	if ( pImageCbInfo->m_ImageDataPtr->size() < (m_ClCurWidth * m_ClCurHeight) )
+	// Drop frames whose DMA size doesn't match the image size.
+	// A larger frame would overrun the NDArray buffer (e.g. the FEB merging
+	// several partial camera frames into one), and a smaller one is a
+	// truncated image.
+	// Compare against the size computed from the NDArray dims and data type,
+	// not pNDArray->dataSize: NDArrayPool::alloc() reuses free buffers up to
+	// 1.5x larger than requested, and dataSize then holds the size of the
+	// reused buffer, not the image.  dataSize is still checked separately as
+	// the hard limit for the memcpy below.
+	// Print the first drop and every 100th after that, so a persistently bad
+	// stream (e.g. 100 Hz) logs about once a second instead of every frame.
+	NDArrayInfo_t	arrayInfo;
+	pNDArray->getInfo( &arrayInfo );
+	size_t			dmaSize		= pImageCbInfo->m_ImageDataPtr->size();
+	if ( dmaSize != arrayInfo.totalBytes || dmaSize > pNDArray->dataSize )
 	{
-		printf( "%s Error: DMA size %zu < expected image size %zu\n",
-				functionName, (size_t) pImageCbInfo->m_ImageDataPtr->size(),
-				(m_ClCurWidth * m_ClCurHeight) );
+		if ( ( m_nSizeMismatch++ % 100 ) == 0 )
+			printf( "%s %s Error: DMA size %zu != image size %zu (buffer %zu), dropping frame (%u dropped)\n",
+					functionName, m_CameraName.c_str(), dmaSize, arrayInfo.totalBytes,
+					pNDArray->dataSize, m_nSizeMismatch );
 		return -1;
 	}
-#endif
 
 	if ( DEBUG_PGP_CAMLINK >= 5 )
 	{
